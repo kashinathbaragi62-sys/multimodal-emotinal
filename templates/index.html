@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Serene — A modern multimodal emotional support chatbot using text emotion detection, voice input, facial expression analysis, and AI-generated supportive responses.">
+    <title>Serene | Multimodal Emotional Support Companion</title>
+
+    <!-- Google Fonts with graceful system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Ambient calming background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-orb orb-sage"></span>
+        <span class="ambient-orb orb-warm"></span>
+        <span class="ambient-orb orb-mist"></span>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header" id="top">
+        <div class="container nav-container">
+            <a href="#top" class="brand" aria-label="Serene Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="14" cy="14" r="13" fill="currentColor" fill-opacity="0.12"/>
+                        <path d="M14 21.5C14 21.5 7.5 17.2 7.5 11.8C7.5 9.4 9.3 7.5 11.6 7.5C12.9 7.5 13.7 8.2 14 9C14.3 8.2 15.1 7.5 16.4 7.5C18.7 7.5 20.5 9.4 20.5 11.8C20.5 17.2 14 21.5 14 21.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>Serene</strong>
+                    <small>Emotional Support AI</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="#modalities" class="nav-link">Modalities</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#care" class="nav-link">Privacy &amp; Care</a>
+                <a href="{{ url_for('chat') }}" class="btn btn-primary btn-sm">
+                    Start Session
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="pill-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Multimodal Empathy &bull; Always Opt-In</span>
+                    </div>
+
+                    <h1>A calm space that listens, sees, and understands how you feel.</h1>
+
+                    <p class="hero-subtitle">
+                        Express yourself naturally through <strong>text</strong>, <strong>voice</strong>, or
+                        <strong>facial expressions</strong>. Serene gently combines emotional cues to offer
+                        thoughtful, grounded support whenever you need someone in your corner.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg">
+                            Begin a Supportive Chat
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#modalities" class="btn btn-secondary btn-lg">Explore How It Senses</a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            <span>Camera &amp; mic strictly optional</span>
+                        </div>
+                        <div class="trust-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            <span>Available 24/7 for gentle reflection</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Companion Preview Card -->
+                <div class="hero-visual">
+                    <div class="preview-card" aria-label="Interactive emotional support preview">
+                        <div class="preview-header">
+                            <div class="preview-identity">
+                                <span class="status-ring" aria-hidden="true"></span>
+                                <div>
+                                    <span class="preview-title">Serene Companion</span>
+                                    <span class="preview-subtitle">Interactive Tone Preview</span>
+                                </div>
+                            </div>
+                            <span class="mode-tag" id="previewMoodBadge">Anxious</span>
+                        </div>
+
+                        <div class="mood-selector" role="group" aria-label="Select a sample mood to preview response">
+                            <span class="selector-label">Try a mood state:</span>
+                            <div class="mood-pills">
+                                <button type="button" class="mood-pill active" data-mood="anxious">Anxious</button>
+                                <button type="button" class="mood-pill" data-mood="overwhelmed">Overwhelmed</button>
+                                <button type="button" class="mood-pill" data-mood="low">Low Energy</button>
+                                <button type="button" class="mood-pill" data-mood="reflective">Reflective</button>
+                            </div>
+                        </div>
+
+                        <div class="signal-strip" aria-label="Simulated multimodal signals">
+                            <div class="signal-chip">
+                                <span class="signal-label">Text</span>
+                                <strong id="signalText">Worried &amp; tense</strong>
+                            </div>
+                            <div class="signal-chip">
+                                <span class="signal-label">Voice</span>
+                                <strong id="signalVoice">Fast cadence</strong>
+                            </div>
+                            <div class="signal-chip">
+                                <span class="signal-label">Facial Cue</span>
+                                <strong id="signalFace">Furrowed brow</strong>
+                            </div>
+                        </div>
+
+                        <div class="chat-preview" aria-live="polite">
+                            <div class="bubble bubble-user">
+                                <p id="previewUserMsg">"My thoughts won't slow down tonight and I feel like I'm falling behind on everything."</p>
+                            </div>
+                            <div class="bubble bubble-ai">
+                                <p id="previewAiMsg">It sounds like you're carrying a lot of pressure right now. You don't have to solve everything tonight—let's take one slow breath together and break down just the next small step.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Guided Breathing Tool -->
+                        <div class="breath-widget">
+                            <div class="breath-orb-wrap">
+                                <div class="breath-orb" id="breathOrb" aria-hidden="true"></div>
+                            </div>
+                            <div class="breath-copy">
+                                <strong id="breathPhase">Need a quiet pause?</strong>
+                                <span id="breathHint">Try a gentle 4-4-6 calming breath</span>
+                            </div>
+                            <button type="button" class="btn btn-soft btn-sm" id="breathToggle">
+                                Breathe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modalities Section -->
+        <section class="section" id="modalities">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Four Sensing &amp; Support Pillars</span>
+                    <h2>Designed to meet you where you are</h2>
+                    <p>Whether you want to type a quiet message, talk aloud, or share facial context, each modality works together seamlessly.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="feature-card">
+                        <div class="icon-box icon-sage" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                <path d="M8 9h8"/>
+                                <path d="M8 13h5"/>
+                            </svg>
+                        </div>
+                        <h3>Text Emotion Detection</h3>
+                        <p>Analyzes sentiment, emotional nuance, and intensity in what you write—recognizing sadness, stress, joy, or uncertainty.</p>
+                        <span class="card-tag">NLP Sentiment</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-box icon-warm" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                        </div>
+                        <h3>Voice Input</h3>
+                        <p>Speak naturally when typing feels exhausting. Hands-free speech recognition turns your spoken thoughts directly into conversation.</p>
+                        <span class="card-tag">Speech-to-Text</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-box icon-mist" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                        </div>
+                        <h3>Facial Expression Analysis</h3>
+                        <p>Optional webcam emotion recognition notices subtle visual cues—helping bridge the gap when words alone feel hard to find.</p>
+                        <span class="card-tag">Opt-In Vision</span>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-box icon-plum" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/>
+                                <path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9L19 15z"/>
+                            </svg>
+                        </div>
+                        <h3>AI Supportive Responses</h3>
+                        <p>Generates warm, non-judgmental, context-aware guidance—offering empathetic validation, reframing, and calming exercises.</p>
+                        <span class="card-tag">Compassionate AI</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section section-tinted" id="how-it-works">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Simple &amp; Grounded Flow</span>
+                    <h2>How a session unfolds</h2>
+                    <p>Built step by step to keep the experience effortless, calm, and completely under your control.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <h3>Choose how to share</h3>
+                        <p>Type a message, tap the microphone to speak aloud, or toggle on your camera whenever you want visual emotion awareness.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <h3>Understand emotional context</h3>
+                        <p>Our Flask backend combines text emotion signals and optional facial expression insights into a clear emotional snapshot.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <h3>Receive tailored support</h3>
+                        <p>Serene responds with empathy, active listening, and gentle grounding prompts matched to what you are experiencing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy & Care Section -->
+        <section class="section" id="care">
+            <div class="container">
+                <div class="care-banner">
+                    <div class="care-content">
+                        <span class="eyebrow">Privacy &amp; Well-Being First</span>
+                        <h2>Built with respect for your boundaries</h2>
+                        <p>
+                            Your emotional space belongs to you. Microphone and webcam permissions are always explicit
+                            and can be paused at any instant with a single click.
+                        </p>
+                        <div class="disclaimer-box" role="note" aria-label="Emotional support disclaimer">
+                            <strong>Important Care Note:</strong> Serene is an AI companion designed for emotional
+                            support, reflection, and stress relief. It is <em>not</em> a substitute for professional
+                            mental health care, medical advice, or emergency crisis services. If you are in immediate
+                            distress, please contact your local emergency services or a trusted crisis helpline.
+                        </div>
+                    </div>
+
+                    <div class="care-panel">
+                        <h3>Project Roadmap</h3>
+                        <ul class="roadmap-list">
+                            <li class="done">
+                                <span class="check" aria-hidden="true">&#10003;</span>
+                                <span>Step 1: Project structure &amp; responsive homepage</span>
+                            </li>
+                            <li class="done">
+                                <span class="check" aria-hidden="true">&#10003;</span>
+                                <span>Step 2: Interactive chat workspace UI</span>
+                            </li>
+                            <li class="done">
+                                <span class="check" aria-hidden="true">&#10003;</span>
+                                <span>Step 3: Text emotion detection &amp; AI replies</span>
+                            </li>
+                            <li class="done">
+                                <span class="check" aria-hidden="true">&#10003;</span>
+                                <span>Step 4: Voice input &amp; webcam facial analysis</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <strong>Serene</strong>
+                <span>Multimodal Emotional Support Chatbot &bull; Built with Flask, HTML, CSS &amp; JS</span>
+            </div>
+            <div class="footer-links">
+                <a href="#modalities">Modalities</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#care">Privacy &amp; Care</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

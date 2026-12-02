@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Serene Chat Workspace — Express yourself through text, voice, and optional webcam cues.">
+    <title>Chat Workspace | Serene Emotional Support</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+<body class="chat-body">
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="ambient-orb orb-sage"></span>
+        <span class="ambient-orb orb-warm"></span>
+    </div>
+
+    <!-- Workspace Header -->
+    <header class="chat-header">
+        <div class="chat-header-inner">
+            <div class="header-left">
+                <a href="{{ url_for('index') }}" class="back-link" aria-label="Back to homepage">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    <span>Home</span>
+                </a>
+
+                <div class="workspace-brand">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <div>
+                        <strong>Serene Companion</strong>
+                        <small>Multimodal Support Space &bull; Text, Voice &amp; Webcam</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="clearChatBtn" title="Clear conversation">
+                    Clear Chat
+                </button>
+                <button type="button" class="btn btn-soft btn-sm panel-toggle-btn" id="panelToggleBtn" aria-expanded="false" aria-controls="contextPanel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M15 3v18"/>
+                    </svg>
+                    <span>Context</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Chat Workspace -->
+    <main class="workspace-layout">
+        <!-- Conversation Column -->
+        <section class="chat-pane" aria-label="Supportive conversation">
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions">
+                <!-- Initial Welcome Message -->
+                <article class="message-row ai-row">
+                    <div class="avatar avatar-ai" aria-hidden="true">S</div>
+                    <div class="message-group">
+                        <div class="message-meta">
+                            <strong>Serene</strong>
+                            <span>Just now</span>
+                        </div>
+                        <div class="message-bubble">
+                            <p>
+                                Welcome to your quiet space. Take your time—there's no rush here.
+                                You can share what's on your mind by typing below, or pick a check-in prompt to get started.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Starter Check-in Chips -->
+            <div class="starter-bar" id="starterBar" aria-label="Quick emotional check-in prompts">
+                <span class="starter-label">Quick check-in:</span>
+                <div class="starter-chips">
+                    <button type="button" class="starter-chip" data-prompt="I'm feeling anxious and my thoughts are racing.">Feeling anxious</button>
+                    <button type="button" class="starter-chip" data-prompt="Today has been really overwhelming and exhausting.">Overwhelmed today</button>
+                    <button type="button" class="starter-chip" data-prompt="I'm feeling low on energy and just need someone to listen.">Low energy</button>
+                    <button type="button" class="starter-chip" data-prompt="I had a good moment today and want to reflect on it.">Something good happened</button>
+                </div>
+            </div>
+
+            <!-- Composer Bar -->
+            <form class="composer" id="chatForm" novalidate>
+                <div class="composer-tools">
+                    <button type="button" class="icon-btn" id="voiceBtn" aria-pressed="false" title="Start or stop voice input" aria-label="Toggle voice input">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" class="icon-btn" id="cameraQuickBtn" aria-pressed="false" title="Toggle webcam panel" aria-label="Toggle webcam panel">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <label class="sr-only" for="messageInput">Write how you are feeling</label>
+                <textarea
+                    id="messageInput"
+                    name="message"
+                    rows="1"
+                    placeholder="Share what's on your mind..."
+                    maxlength="2000"
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary send-btn" id="sendBtn" aria-label="Send message">
+                    <span>Send</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m22 2-7 20-4-9-9-4Z"/>
+                        <path d="M22 2 11 13"/>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- Multimodal Context Sidebar -->
+        <aside class="context-panel" id="contextPanel" aria-label="Multimodal emotion context">
+            <div class="panel-mobile-head">
+                <strong>Multimodal Context</strong>
+                <button type="button" class="icon-btn" id="closePanelBtn" aria-label="Close context panel">&times;</button>
+            </div>
+
+            <!-- Webcam Expression Card -->
+            <section class="panel-card">
+                <div class="panel-card-head">
+                    <div>
+                        <h2>Facial Expression</h2>
+                        <span class="panel-sub">Opt-in webcam awareness</span>
+                    </div>
+                    <span class="status-badge status-off" id="camStatusBadge">Off</span>
+                </div>
+
+                <div class="webcam-stage" id="webcamStage">
+                    <video id="webcamVideo" autoplay playsinline muted hidden></video>
+                    <canvas id="webcamCanvas" hidden></canvas>
+                    <span class="webcam-live-pill" id="webcamLivePill" hidden>Analyzing...</span>
+                    <div class="webcam-placeholder" id="webcamPlaceholder">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                        <p id="webcamStageText">Camera is paused for your privacy.</p>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary btn-sm full-width" id="toggleWebcamBtn">
+                    Enable Camera
+                </button>
+            </section>
+
+            <!-- Live Emotion Signals Card -->
+            <section class="panel-card">
+                <div class="panel-card-head">
+                    <div>
+                        <h2>Emotional Signals</h2>
+                        <span class="panel-sub">Live workspace readout</span>
+                    </div>
+                </div>
+
+                <div class="signal-list">
+                    <div class="signal-row">
+                        <span class="signal-name">Text Emotion</span>
+                        <span class="signal-value" id="textEmotionValue">Awaiting message</span>
+                    </div>
+                    <div class="signal-row">
+                        <span class="signal-name">Voice Input</span>
+                        <span class="signal-value" id="voiceStatusValue">Standby</span>
+                    </div>
+                    <div class="signal-row">
+                        <span class="signal-name">Facial Cue</span>
+                        <span class="signal-value" id="faceEmotionValue">Camera off</span>
+                    </div>
+                </div>
+
+                <div class="emotion-breakdown" id="emotionBreakdown" aria-label="Detected emotion breakdown">
+                    <div class="breakdown-row" data-emotion="happiness">
+                        <span>Happiness</span>
+                        <div class="meter-track"><div class="meter-fill" style="width: 0%"></div></div>
+                        <small>0%</small>
+                    </div>
+                    <div class="breakdown-row" data-emotion="sadness">
+                        <span>Sadness</span>
+                        <div class="meter-track"><div class="meter-fill" style="width: 0%"></div></div>
+                        <small>0%</small>
+                    </div>
+                    <div class="breakdown-row" data-emotion="anger">
+                        <span>Anger</span>
+                        <div class="meter-track"><div class="meter-fill" style="width: 0%"></div></div>
+                        <small>0%</small>
+                    </div>
+                    <div class="breakdown-row" data-emotion="fear">
+                        <span>Fear</span>
+                        <div class="meter-track"><div class="meter-fill" style="width: 0%"></div></div>
+                        <small>0%</small>
+                    </div>
+                    <div class="breakdown-row" data-emotion="stress">
+                        <span>Stress</span>
+                        <div class="meter-track"><div class="meter-fill" style="width: 0%"></div></div>
+                        <small>0%</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gentle Care Note -->
+            <section class="panel-card panel-note">
+                <h3>Multimodal Mode Active</h3>
+                <p>
+                    <strong>Text emotion detection</strong>, browser <strong>voice input</strong>, and opt-in
+                    <strong>webcam facial expression analysis</strong> are active. You can pause your mic or camera
+                    anytime.
+                </p>
+            </section>
+        </aside>
+    </main>
+
+    <!-- Subtle Status Toast -->
+    <div class="toast" id="workspaceToast" role="status" aria-live="polite" hidden></div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
