@@ -38,3 +38,11 @@ pip install -r requirements.txt
 python app.py
 ```
 Then open `http://127.0.0.1:5000` in your browser.
+
+## Deployment (Render / Railway)
+The repository includes production deployment configs:
+- `Procfile`: Runs Flask via `gunicorn` bound to `$PORT`
+- `render.yaml`: One-click Render Blueprint (`healthCheckPath: /health`)
+- `requirements.txt`: Uses `opencv-python-headless` on Linux containers to avoid missing GUI/OpenGL libraries
+
+> **Tip:** Deploy over HTTPS (`https://...`) so browser voice input (`SpeechRecognition`) and webcam permissions work reliably.

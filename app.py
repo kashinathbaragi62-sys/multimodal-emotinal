@@ -1,4 +1,13 @@
+import os
+
 from flask import Flask, jsonify, render_template, request
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
 
 from modules.chatbot import generate_supportive_response
 from modules.face_emotion import analyze_facial_expression
@@ -91,4 +100,6 @@ def health():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(host="0.0.0.0", port=port, debug=debug)
