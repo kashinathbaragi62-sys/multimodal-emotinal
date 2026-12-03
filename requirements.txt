@@ -1,7 +1,7 @@
 Flask>=3.0.0
 python-dotenv>=1.0.0
 requests>=2.31.0
-numpy>=1.26.0
-opencv-python>=4.10.0; sys_platform != "linux"
-opencv-python-headless>=4.10.0; sys_platform == "linux"
+numpy>=1.26.0,<3.0
+opencv-python>=4.10.0,<5.0; sys_platform != "linux"
+opencv-python-headless>=4.10.0,<5.0; sys_platform == "linux"
 gunicorn>=22.0.0; sys_platform != "win32"
