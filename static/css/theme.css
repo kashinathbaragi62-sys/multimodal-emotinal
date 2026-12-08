@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Serene AI — Shared Design System (Dark Mode Default + Light Mode)
+   Glassmorphism · Purple / Blue / Violet Gradients · Modern Typography
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Core Surfaces */
+    --bg: #070914;
+    --bg-secondary: #0c1022;
+    --bg-elevated: rgba(18, 23, 44, 0.86);
+    --surface: rgba(19, 24, 46, 0.74);
+    --surface-solid: #13182e;
+    --surface-hover: rgba(31, 39, 72, 0.85);
+    --surface-subtle: rgba(255, 255, 255, 0.04);
+
+    /* Typography Colors */
+    --text: #f3f5ff;
+    --text-soft: #b8c1e0;
+    --text-muted: #7f89ad;
+
+    /* Purple / Blue / Violet Accent System */
+    --primary: #7c5cff;
+    --primary-bright: #9b7bff;
+    --secondary: #3b82f6;
+    --violet: #a855f7;
+    --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #3b82f6 100%);
+    --gradient-brand-hover: linear-gradient(135deg, #7477ff 0%, #9b6eff 52%, #5294ff 100%);
+    --gradient-text: linear-gradient(120deg, #ffffff 0%, #c4b5fd 55%, #93c5fd 100%);
+    --gradient-soft: linear-gradient(135deg, rgba(124, 92, 255, 0.16), rgba(59, 130, 246, 0.14));
+
+    /* Borders, Glows & Shadows */
+    --border: rgba(167, 139, 250, 0.18);
+    --border-strong: rgba(167, 139, 250, 0.34);
+    --highlight-top: rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 6px 20px rgba(2, 4, 14, 0.35);
+    --shadow-md: 0 18px 46px rgba(2, 4, 14, 0.55);
+    --glow-primary: 0 10px 30px rgba(124, 92, 255, 0.32);
+
+    /* Emotion Semantics */
+    --emo-happiness: #34d399;
+    --emo-happiness-bg: rgba(52, 211, 153, 0.15);
+    --emo-sadness: #60a5fa;
+    --emo-sadness-bg: rgba(96, 165, 250, 0.16);
+    --emo-anger: #fb7185;
+    --emo-anger-bg: rgba(251, 113, 133, 0.16);
+    --emo-fear: #c084fc;
+    --emo-fear-bg: rgba(192, 132, 252, 0.16);
+    --emo-stress: #fbbf24;
+    --emo-stress-bg: rgba(251, 191, 36, 0.15);
+    --emo-neutral: #94a3b8;
+    --emo-neutral-bg: rgba(148, 163, 184, 0.14);
+
+    /* Ambient Orbs */
+    --orb-1: rgba(124, 92, 255, 0.34);
+    --orb-2: rgba(59, 130, 246, 0.28);
+    --orb-3: rgba(168, 85, 247, 0.24);
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #f3f5fc;
+    --bg-secondary: #eaedf9;
+    --bg-elevated: rgba(255, 255, 255, 0.92);
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-solid: #ffffff;
+    --surface-hover: rgba(244, 246, 255, 0.96);
+    --surface-subtle: rgba(79, 70, 229, 0.05);
+
+    --text: #12172d;
+    --text-soft: #434d70;
+    --text-muted: #6f799e;
+
+    --primary: #6344f5;
+    --primary-bright: #7c5cff;
+    --secondary: #2563eb;
+    --violet: #9333ea;
+    --gradient-brand: linear-gradient(135deg, #5b46f6 0%, #8b5cf6 52%, #2563eb 100%);
+    --gradient-brand-hover: linear-gradient(135deg, #6b57ff 0%, #996eff 52%, #3b78f5 100%);
+    --gradient-text: linear-gradient(120deg, #1e1b4b 0%, #5b21b6 55%, #1d4ed8 100%);
+    --gradient-soft: linear-gradient(135deg, rgba(99, 68, 245, 0.1), rgba(37, 99, 235, 0.09));
+
+    --border: rgba(99, 102, 241, 0.16);
+    --border-strong: rgba(99, 102, 241, 0.34);
+    --highlight-top: rgba(255, 255, 255, 0.9);
+    --shadow-sm: 0 6px 20px rgba(30, 41, 89, 0.07);
+    --shadow-md: 0 18px 42px rgba(30, 41, 89, 0.11);
+    --glow-primary: 0 10px 26px rgba(99, 68, 245, 0.24);
+
+    --emo-happiness: #059669;
+    --emo-happiness-bg: rgba(16, 185, 129, 0.13);
+    --emo-sadness: #2563eb;
+    --emo-sadness-bg: rgba(59, 130, 246, 0.13);
+    --emo-anger: #e11d48;
+    --emo-anger-bg: rgba(244, 63, 94, 0.12);
+    --emo-fear: #7c3aed;
+    --emo-fear-bg: rgba(139, 92, 246, 0.13);
+    --emo-stress: #d97706;
+    --emo-stress-bg: rgba(245, 158, 11, 0.14);
+    --emo-neutral: #475569;
+    --emo-neutral-bg: rgba(100, 116, 139, 0.12);
+
+    --orb-1: rgba(139, 92, 246, 0.22);
+    --orb-2: rgba(59, 130, 246, 0.18);
+    --orb-3: rgba(168, 85, 247, 0.15);
+}
+
+:root {
+    --radius-xs: 8px;
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 30px;
+
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-smooth: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    margin: 0 0 0.7rem;
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+p {
+    margin: 0 0 1rem;
+    color: var(--text-soft);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Ambient Animated Background */
+.ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ambient-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(167, 139, 250, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.65), transparent 82%);
+    -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.65), transparent 82%);
+}
+
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    animation: orbFloat 16s ease-in-out infinite alternate;
+}
+
+.orb-violet {
+    width: 480px;
+    height: 480px;
+    background: var(--orb-1);
+    top: -150px;
+    left: -120px;
+}
+
+.orb-blue {
+    width: 440px;
+    height: 440px;
+    background: var(--orb-2);
+    top: 10%;
+    right: -130px;
+    animation-delay: -5s;
+}
+
+.orb-indigo {
+    width: 420px;
+    height: 420px;
+    background: var(--orb-3);
+    bottom: -160px;
+    left: 34%;
+    animation-delay: -10s;
+}
+
+/* Glass Surface Utility */
+.glass-card {
+    background: var(--surface);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 var(--highlight-top);
+}
+
+/* Shared Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-sm {
+    padding: 0.52rem 1.05rem;
+    font-size: 0.85rem;
+}
+
+.btn-md {
+    padding: 0.7rem 1.3rem;
+    font-size: 0.92rem;
+}
+
+.btn-lg {
+    padding: 0.92rem 1.65rem;
+    font-size: 0.98rem;
+}
+
+.btn-primary {
+    background: var(--gradient-brand);
+    color: #ffffff;
+    box-shadow: var(--glow-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--gradient-brand-hover);
+    box-shadow: 0 14px 34px rgba(124, 92, 255, 0.42);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+}
+
+.btn-soft {
+    background: var(--gradient-soft);
+    color: var(--primary-bright);
+    border-color: var(--border);
+}
+
+[data-theme="light"] .btn-soft {
+    color: var(--primary);
+}
+
+.btn-soft:hover:not(:disabled) {
+    border-color: var(--border-strong);
+}
+
+.btn-danger-soft {
+    background: rgba(251, 113, 133, 0.12);
+    color: var(--emo-anger);
+    border-color: rgba(251, 113, 133, 0.25);
+}
+
+.btn-danger-soft:hover:not(:disabled) {
+    background: rgba(251, 113, 133, 0.2);
+}
+
+/* Theme Toggle Pill */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.theme-toggle:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+/* Emotion Pills */
+.emotion-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.emotion-pill svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.emotion-happiness { background: var(--emo-happiness-bg); color: var(--emo-happiness); border-color: rgba(52, 211, 153, 0.28); }
+.emotion-sadness   { background: var(--emo-sadness-bg); color: var(--emo-sadness); border-color: rgba(96, 165, 250, 0.28); }
+.emotion-anger     { background: var(--emo-anger-bg); color: var(--emo-anger); border-color: rgba(251, 113, 133, 0.28); }
+.emotion-fear      { background: var(--emo-fear-bg); color: var(--emo-fear); border-color: rgba(192, 132, 252, 0.28); }
+.emotion-stress    { background: var(--emo-stress-bg); color: var(--emo-stress); border-color: rgba(251, 191, 36, 0.28); }
+.emotion-neutral   { background: var(--emo-neutral-bg); color: var(--emo-neutral); border-color: rgba(148, 163, 184, 0.25); }
+
+/* Keyframes */
+@keyframes orbFloat {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(28px, 22px, 0) scale(1.08); }
+}
+
+@keyframes pulseRing {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.45); }
+    50%      { box-shadow: 0 0 0 8px rgba(124, 92, 255, 0); }
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.28);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ambient-orb,
+    .btn,
+    .glass-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}

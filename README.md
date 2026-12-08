@@ -8,11 +8,13 @@ A modern **Multimodal Emotional Support Chatbot** web application built with **H
 - **Webcam-based Facial Expression Analysis**
 - **AI-generated Supportive Responses**
 
-## Current Project Structure (Step 4)
+## Current Project Structure (Upgraded AI Studio)
 ```text
 Emotional-Support-Chatbot/
 ├── app.py                  # Flask backend (/, /chat, /api/chat, /api/analyze-face, /health)
-├── requirements.txt        # Python dependencies
+├── Procfile                # Gunicorn production entrypoint
+├── render.yaml             # Render Blueprint configuration
+├── requirements.txt        # Python dependencies (with Linux headless OpenCV pin)
 ├── .env.example            # Environment variable template
 ├── modules/                # Backend modules
 │   ├── __init__.py
@@ -21,15 +23,17 @@ Emotional-Support-Chatbot/
 │   └── chatbot.py          # Multimodal supportive response generator
 ├── static/
 │   ├── css/
-│   │   ├── style.css       # Homepage & shared design tokens
-│   │   └── chat.css        # Chat workspace layout, webcam stage, voice & emotion UI
+│   │   ├── theme.css       # Dark-first glassmorphism & light theme design system
+│   │   ├── style.css       # Landing page styles
+│   │   └── chat.css        # AI Studio sidebar, chat, analytics charts, history & settings
 │   ├── js/
-│   │   ├── main.js         # Homepage interactivity
-│   │   └── chat.js         # Multimodal chat, SpeechRecognition voice & webcam capture
+│   │   ├── theme.js        # Shared dark/light theme persistence
+│   │   ├── main.js         # Landing page live /api/chat preview & breathing orb
+│   │   └── chat.js         # Dashboard, AI chat, analytics SVG charts, voice & webcam
 │   └── images/             # Static image assets
 └── templates/
-    ├── index.html          # Responsive homepage template
-    └── chat.html           # Interactive multimodal chat workspace template
+    ├── index.html          # Modern dark glassmorphism landing page
+    └── chat.html           # Full AI Dashboard, Chat, Analytics, History & Settings workspace
 ```
 
 ## Running Locally

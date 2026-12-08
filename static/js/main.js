@@ -1,6 +1,7 @@
 /**
- * Serene — Homepage Interactivity
- * Handles mobile navigation, interactive mood preview, and guided breathing orb.
+ * Serene AI — Landing Page Interactivity
+ * Handles mobile nav, personalized greeting, real /api/chat emotion preview,
+ * and the guided 4-4-6 breathing exercise orb.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -22,69 +23,79 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 2. Interactive Mood State Preview
-    const moodData = {
-        anxious: {
-            badge: "Anxious",
-            text: "Worried & tense",
-            voice: "Fast cadence",
-            face: "Furrowed brow",
-            user: "\"My thoughts won't slow down tonight and I feel like I'm falling behind on everything.\"",
-            ai: "It sounds like you're carrying a lot of pressure right now. You don't have to solve everything tonight—let's take one slow breath together and break down just the next small step."
-        },
-        overwhelmed: {
-            badge: "Overwhelmed",
-            text: "High cognitive load",
-            voice: "Heavy sighs",
-            face: "Tired expression",
-            user: "\"Everything hit at once today and I don't even know where to start.\"",
-            ai: "When everything demands attention at once, feeling stuck is completely understandable. Let's pause the noise for a moment—what is the single heaviest thing on your mind?"
-        },
-        low: {
-            badge: "Low Energy",
-            text: "Subdued & quiet",
-            voice: "Soft, slow tone",
-            face: "Downcast gaze",
-            user: "\"I just feel drained and kind of disconnected from everything today.\"",
-            ai: "Thank you for sharing how drained you feel. You don't need to force cheerfulness here. We can just sit with this gently or talk through whatever feels manageable."
-        },
-        reflective: {
-            badge: "Reflective",
-            text: "Open & thoughtful",
-            voice: "Steady, calm pace",
-            face: "Relaxed focus",
-            user: "\"I'm trying to make sense of how my week went and protect my peace better.\"",
-            ai: "Taking time to check in with yourself is a meaningful habit. What moment stood out most this week—either something that energized you or drained you?"
+    // 2. Personalized Greeting
+    const landingGreeting = document.getElementById("landingGreeting");
+    if (landingGreeting) {
+        const hour = new Date().getHours();
+        const period = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+        let userName = "";
+        try {
+            const settings = JSON.parse(localStorage.getItem("serene_settings_v1") || "{}");
+            userName = (settings.userName || "").trim();
+        } catch (_err) {
+            userName = "";
         }
-    };
+        landingGreeting.textContent = userName
+            ? `${period}, ${userName} • Multimodal Emotion AI`
+            : `${period} • Multimodal Emotion Intelligence`;
+    }
 
+    // 3. Live Flask /api/chat Tester on Landing Preview Card
     const moodPills = document.querySelectorAll(".mood-pill");
     const moodBadge = document.getElementById("previewMoodBadge");
     const signalText = document.getElementById("signalText");
-    const signalVoice = document.getElementById("signalVoice");
-    const signalFace = document.getElementById("signalFace");
+    const signalConfidence = document.getElementById("signalConfidence");
+    const signalCues = document.getElementById("signalCues");
     const userMsg = document.getElementById("previewUserMsg");
     const aiMsg = document.getElementById("previewAiMsg");
 
     moodPills.forEach((pill) => {
-        pill.addEventListener("click", () => {
-            const key = pill.dataset.mood;
-            const entry = moodData[key];
-            if (!entry) return;
+        pill.addEventListener("click", async () => {
+            const prompt = pill.dataset.prompt;
+            if (!prompt) return;
 
             moodPills.forEach((p) => p.classList.remove("active"));
             pill.classList.add("active");
 
-            if (moodBadge) moodBadge.textContent = entry.badge;
-            if (signalText) signalText.textContent = entry.text;
-            if (signalVoice) signalVoice.textContent = entry.voice;
-            if (signalFace) signalFace.textContent = entry.face;
-            if (userMsg) userMsg.textContent = entry.user;
-            if (aiMsg) aiMsg.textContent = entry.ai;
+            if (userMsg) userMsg.textContent = `"${prompt}"`;
+            if (aiMsg) aiMsg.textContent = "Analyzing emotional cues via /api/chat...";
+            if (signalText) signalText.textContent = "Analyzing...";
+            if (signalConfidence) signalConfidence.textContent = "--";
+            if (signalCues) signalCues.textContent = "...";
+
+            try {
+                const resp = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: prompt, history: [] }),
+                });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || "API error");
+
+                const emo = data.emotion || {};
+                const pct = Math.round((emo.confidence || 0) * 100);
+                if (moodBadge) {
+                    moodBadge.className = `emotion-pill emotion-${emo.emotion || "neutral"}`;
+                    moodBadge.textContent = `${emo.label || "Neutral"} · ${pct}%`;
+                }
+                if (signalText) signalText.textContent = emo.label || "Neutral";
+                if (signalConfidence) signalConfidence.textContent = `${pct}%`;
+                if (signalCues) {
+                    signalCues.textContent =
+                        emo.cues && emo.cues.length ? emo.cues.join(", ") : "general tone";
+                }
+                if (aiMsg) aiMsg.textContent = data.reply;
+            } catch (_err) {
+                if (signalText) signalText.textContent = "Offline";
+                if (aiMsg) {
+                    aiMsg.textContent =
+                        "Could not reach /api/chat. Start the Flask server to test live emotion detection.";
+                }
+            }
         });
     });
 
-    // 3. Guided 4-4-6 Breathing Exercise Widget
+    // 4. Guided 4-4-6 Breathing Exercise Widget
     const breathOrb = document.getElementById("breathOrb");
     const breathPhase = document.getElementById("breathPhase");
     const breathHint = document.getElementById("breathHint");
@@ -101,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function runBreathCycle() {
         if (!breathingActive || !breathOrb) return;
 
-        // Inhale (4s)
         breathOrb.className = "breath-orb inhale";
         if (breathPhase) breathPhase.textContent = "Breathe in gently...";
         if (breathHint) breathHint.textContent = "Inhale slowly for 4 seconds";
@@ -109,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
         breathTimers.push(
             setTimeout(() => {
                 if (!breathingActive) return;
-                // Hold (4s)
                 breathOrb.className = "breath-orb hold";
                 if (breathPhase) breathPhase.textContent = "Hold softly...";
                 if (breathHint) breathHint.textContent = "Rest in stillness for 4 seconds";
@@ -117,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 breathTimers.push(
                     setTimeout(() => {
                         if (!breathingActive) return;
-                        // Exhale (6s)
                         breathOrb.className = "breath-orb exhale";
                         if (breathPhase) breathPhase.textContent = "Breathe out slowly...";
                         if (breathHint) breathHint.textContent = "Release tension over 6 seconds";
@@ -138,8 +146,8 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 clearBreathTimers();
                 if (breathOrb) breathOrb.className = "breath-orb";
-                if (breathPhase) breathPhase.textContent = "Need a quiet pause?";
-                if (breathHint) breathHint.textContent = "Try a gentle 4-4-6 calming breath";
+                if (breathPhase) breathPhase.textContent = "Need a quiet reset?";
+                if (breathHint) breathHint.textContent = "Try a guided 4-4-6 calming breath";
                 breathToggle.textContent = "Breathe";
             }
         });

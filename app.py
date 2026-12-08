@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 
@@ -7,9 +8,19 @@ try:
 
     load_dotenv()
 except ImportError:
-    pass
+    env_path = Path(__file__).resolve().parent / ".env"
+    if env_path.is_file():
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
 
-from modules.chatbot import generate_supportive_response
+from modules.chatbot import generate_supportive_response, get_active_ai_provider
 from modules.face_emotion import analyze_facial_expression
 from modules.text_emotion import detect_text_emotion
 
@@ -95,8 +106,16 @@ def api_analyze_face():
 
 @app.route("/health")
 def health():
-    """Basic health check endpoint."""
-    return jsonify({"status": "ok", "service": "Emotional-Support-Chatbot"})
+    """Basic health and AI provider status check endpoint."""
+    provider = get_active_ai_provider()
+    return jsonify(
+        {
+            "status": "ok",
+            "service": "Emotional-Support-Chatbot",
+            "ai_provider": provider,
+            "gemini_configured": provider == "gemini",
+        }
+    )
 
 
 if __name__ == "__main__":
